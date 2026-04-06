@@ -1,0 +1,25 @@
+MACHINE ??= "simon-rpi5"
+DISTRO ?= "openbmc-phosphor"
+PACKAGE_CLASSES ?= "package_ipk"
+SANITY_TESTED_DISTROS:append ?= " *"
+EXTRA_IMAGE_FEATURES ?= "allow-root-login"
+USER_CLASSES ?= "buildstats"
+PATCHRESOLVE = "noop"
+BB_DISKMON_DIRS ??= "\
+    STOPTASKS,${TMPDIR},1G,100K \
+    STOPTASKS,${DL_DIR},1G,100K \
+    STOPTASKS,${SSTATE_DIR},1G,100K \
+    STOPTASKS,/tmp,100M,100K \
+    HALT,${TMPDIR},100M,1K \
+    HALT,${DL_DIR},100M,1K \
+    HALT,${SSTATE_DIR},100M,1K \
+    HALT,/tmp,10M,1K"
+CONF_VERSION = "2"
+
+# Accept Synaptics license required by RPi Wi-Fi/BT firmware (linux-firmware-rpidistro).
+# See meta-raspberrypi/docs/ipcompliance.md for details.
+LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
+
+# OpenBMC common machine defaults (kernel classes, flash layout, image types).
+# AArch64 / SD-card overrides are handled inside conf/machine/simon-rpi5.conf.
+require conf/machine/include/obmc-bsp-common.inc
